@@ -1,150 +1,148 @@
-# 🏙️ CUNY 311 App
+# Campus Service Requests
 
-## 📌 Overview
+A full-stack, student-built service request platform for reporting and tracking issues
+across CUNY campuses. The project demonstrates a production-style React workflow,
+serverless API design, persistent Postgres storage, administrator authentication, and
+automated quality checks.
 
-The **CUNY 311 App** is a full-stack web platform that helps **CUNY students, staff, and faculty** report campus issues quickly and easily.
-Users can file complaints **anonymously** or **with contact info**, while administrators can review, filter, export, and mark complaints as resolved from a dashboard.
+> **Important:** This is an educational portfolio project. It is not affiliated with
+> CUNY or NYC 311 and is not monitored as an emergency service. Call 911 or campus
+> Public Safety when immediate help is required.
 
----
+## What it does
 
-## 🚧 Problem Statement
+### Requester experience
 
-Campus issues like **broken sinks, AC failures, Wi-Fi outages, or safety concerns** are often reported through slow, inconsistent channels.
-This leads to:
+- Search and select a CUNY campus
+- Choose a category and validated subcategory
+- Submit anonymously or provide contact information
+- Receive a private, high-entropy tracking code
+- View a status timeline without creating an account
+- Use an accessible, responsive interface on mobile and desktop
 
-* Delays in fixing problems
-* Poor accountability and tracking
-* Student frustration
+### Staff experience
 
-The **CUNY 311 App** provides one consistent, digital channel for reporting, reviewing, and resolving issues across all CUNY campuses.
+- Sign in through a server-validated, HTTP-only session cookie
+- Review priority and standard requests
+- Filter and search the request queue
+- Change status and publish a timeline note
+- Export the current view as CSV
 
----
+### Engineering safeguards
 
-## 🎯 MVP Scope
+- Zod validation at the API boundary
+- Parameterized Postgres queries
+- Same-origin checks for mutations
+- Bcrypt administrator password hashing
+- Honeypot spam field
+- No contact data stored for anonymous submissions
+- CI for linting, tests, frontend builds, API type checking, and production audits
 
-### User-Facing Features
+## Architecture
 
-* Campus picker (Hunter, Baruch, Brooklyn, Queens, CCNY, etc.)
-* Category selection (Facilities, Technology, Safety, Harassment, Help Desk, Other)
-* Anonymous or named submission
-* Optional name/email fields
-* Success banner after submission
+```mermaid
+flowchart LR
+    Browser[React + TypeScript client]
+    API[Vercel serverless functions]
+    DB[(Neon Postgres)]
+    Browser -->|HTTPS /api| API
+    API -->|pooled DATABASE_URL| DB
+```
 
-### Admin-Facing Features
+| Layer | Technology |
+| --- | --- |
+| Client | React 19, React Router, TypeScript, Tailwind CSS |
+| API | Vercel Node.js Functions, Zod |
+| Data | Neon-compatible PostgreSQL |
+| Authentication | Bcrypt password hash + signed HTTP-only JWT cookie |
+| Quality | ESLint, Vitest, TypeScript, GitHub Actions, Dependabot |
 
-* Dashboard with all submitted complaints
-* Filter by campus, category, or status
-* Mark as **Open** or **Resolved**
-* Export complaints as CSV
-* Search complaints by keyword
+## Local setup
 
----
-
-## 🧩 Technical Architecture
-
-| Layer          | Technology                                                | Purpose                             |
-| -------------- | --------------------------------------------------------- | ----------------------------------- |
-| **Frontend**   | React (Vite) + TypeScript + Tailwind CSS                  | Modern, modular UI                  |
-| **Backend**    | Node.js + Express                                         | REST API for complaints             |
-| **Storage**    | JSON file (MVP) → SQLite (Phase 2)                        | Local persistence, future migration |
-| **Testing**    | Vitest (unit), Playwright (optional E2E)                  | Reliability checks                  |
-| **Deployment** | Frontend → Vercel / Netlify<br>Backend → Render / Railway | Cloud hosting                       |
-| **Docs**       | `/docs/ADR/`, `/docs/standups/`, `/docs/roadmap.md`       | Team documentation                  |
-
----
-
-## 🧠 Prerequisites
-
-* Node.js 18 or newer
-* npm 9 or newer
-* GitHub account with Codespaces enabled
-* Basic React + TypeScript knowledge
-
----
-
-## ⚙️ Installation & Setup
-
-### 1️⃣ Clone the repository
+Requirements: Node.js 20–26 and npm.
 
 ```bash
-git clone https://github.com/<your-username>/cuny-311-app.git
+git clone https://github.com/jasonzop/cuny-311-app.git
 cd cuny-311-app
-```
-
-### 2️⃣ Install dependencies
-
-```bash
 npm install
+cp .env.example .env.local
 ```
 
-### 3️⃣ Run the backend (Express API)
+Create a Postgres database, copy its pooled connection string into `DATABASE_URL`,
+then initialize it:
 
 ```bash
-node server.cjs
+npm run db:migrate
 ```
 
-### 4️⃣ Run the frontend (Vite Dev Server)
+Generate a password hash and place the result in `ADMIN_PASSWORD_HASH`:
 
 ```bash
-npm run dev
+npm run admin:hash -- "choose-a-long-unique-password"
 ```
 
-### 5️⃣ Access the app
+Set `ADMIN_EMAIL` and a random `SESSION_SECRET` containing at least 32 characters.
+For the complete API locally, run the project with Vercel CLI:
 
-* **User Form:** [http://localhost:5173](http://localhost:5173)
-* **Admin Dashboard:** [http://localhost:5173/admin](http://localhost:5173/admin)
+```bash
+npx vercel dev
+```
 
----
+The frontend alone can be run with `npm run dev`.
 
-## 🗺️ 10-Week Roadmap (Current Week: 3)
+## Deploying free on Vercel
 
-| Week   | Focus                   | Key Deliverables                                      | Status         |
-| ------ | ----------------------- | ----------------------------------------------------- | -------------- |
-| **1**  | Project Setup           | Repo init, Codespaces, TypeScript, Tailwind, README   | ✅ Completed    |
-| **2**  | UI Foundation           | Base form layout, dropdowns, anonymous toggle         | ✅ Completed    |
-| **3**  | Backend MVP             | Express API, JSON storage, functional form submit     | ✅ Completed    |
-| **4**  | Design Polish           | Tailwind colors, icons, layout improvements           | 🟡 In Progress |
-| **5**  | Functionality Expansion | More categories, email field, validation enhancements | 🔜 Planned     |
-| **6**  | Admin Dashboard Upgrade | Filtering, status toggle, CSV export                  | 🔜 Planned     |
-| **7**  | QA & Testing            | Functional tests, bug fixes, cross-device checks      | 🔜 Planned     |
-| **8**  | Deployment              | Host backend (Render) + frontend (Vercel)             | 🔜 Planned     |
-| **9**  | Documentation           | Final ADRs, screenshots, presentation prep            | 🔜 Planned     |
-| **10** | Presentation & Wrap-Up  | Final demo and retrospective report                   | 🔜 Planned     |
+Yes—the frontend and backend functions can run in the same Vercel project on the
+Hobby plan. Persistent data must use an external database because function filesystems
+are temporary.
 
----
+1. Open the existing Vercel project.
+2. Choose **Storage** → **Create Database** → **Neon** and select the free plan.
+3. Connect the database to this project; confirm `DATABASE_URL` is available to
+   Production and Preview environments.
+4. Run [`database/schema.sql`](database/schema.sql) in the Neon SQL editor.
+5. Add `ADMIN_EMAIL`, `ADMIN_PASSWORD_HASH`, and `SESSION_SECRET` under
+   **Settings → Environment Variables**.
+6. Redeploy after merging the feature branches into `main`.
+7. Verify `/api/health`, submit a test request, track it, and update it in `/admin`.
 
-## 🧭 Summary
+See [the deployment checklist](docs/deployment.md) for detailed verification steps.
 
-* Current Progress: **Week 3 – Backend MVP Working**
-* Next Focus: **UI polish + admin improvements**
-* Final Goal: **Deliver a fully functional, visually polished MVP by early December 2025**
+## Commands
 
----
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start the Vite frontend |
+| `npx vercel dev` | Start the frontend and Vercel API locally |
+| `npm run test` | Run unit tests |
+| `npm run lint` | Run ESLint |
+| `npm run build` | Build the production frontend |
+| `npm run typecheck:api` | Type-check serverless functions |
+| `npm run check` | Run the complete local quality gate |
+| `npm run db:migrate` | Apply the Postgres schema |
+| `npm run admin:hash -- "..."` | Generate an administrator password hash |
 
-## 👥 Team
+## Repository structure
 
-* **Jason Parmar** – Frontend Development & Documentation
-* **Leonardo Cuapio** – UI/UX Design & Integration
-* **Hayyan Awan** – Backend Development & API Design
+```text
+api/                 Vercel functions and server-only helpers
+database/            Postgres schema
+shared/              Catalog data shared by client and API
+src/components/      Application shell
+src/pages/           Reporting, tracking, and staff workflows
+src/lib/             Typed browser API client
+docs/ADR/            Architecture decisions
+.github/workflows/   Continuous integration
+```
 
----
+## Known production follow-ups
 
-## 🤝 Contributing
+This implementation is suitable for a portfolio demo and small controlled pilot. An
+institutional launch would also require approved CUNY branding, rate limiting,
+email notifications, attachment scanning, backups, observability, a data-retention
+policy, accessibility testing with assistive technology, and institutional security
+review.
 
-1. Create a new branch for your feature:
+## License
 
-   ```bash
-   git checkout -b feature/<short-description>
-   ```
-2. Make changes and commit with clear messages.
-3. Push your branch and open a Pull Request.
-4. Discuss and review with teammates before merging.
-
----
-
-## 🪪 License
-
-This project is open-source and maintained by **CUNY 311 App Team 2025**
-for educational and portfolio purposes under the **MIT License**.
-
----
+[MIT](LICENSE)

@@ -1,41 +1,32 @@
-# Development Roadmap - Expense Tracker
+# Product roadmap
 
-## Phase 1: Foundation (Weeks 1-3)
-- [x] Project setup with professional documentation
-- [x] TypeScript configuration (ADR-001)
-- [x] Basic React components with TypeScript interfaces
-- [x] Tailwind CSS styling system
-- [x] Git workflow and commit standards
+## Completed: portfolio-ready full-stack foundation
 
-## Phase 2: Core Features (Weeks 4-6)
-- [x] Expense CRUD operations
-- [ ] Category management system
-- [x] Form validation and error handling
-- [ ] Local storage for data persistence
-- [ ] Basic analytics dashboard
+- [x] Responsive request workflow
+- [x] Anonymous and named submissions
+- [x] Vercel serverless API
+- [x] Persistent Postgres schema
+- [x] Private request tracking and status timeline
+- [x] Authenticated staff dashboard
+- [x] Filtering, status updates, notes, and CSV export
+- [x] Input validation and baseline security controls
+- [x] Unit tests, CI, Dependabot, and deployment documentation
 
-## Phase 3: Full-Stack Integration (Weeks 7-9)
-- [ ] Next.js API routes setup
-- [ ] PostgreSQL database integration
-- [ ] User authentication system
-- [ ] AWS Lambda functions
-- [ ] Data migration from local storage
+## Next: controlled pilot readiness
 
-## Phase 4: Advanced Features (Weeks 10-12)
-- [ ] DynamoDB for analytics data
-- [ ] Advanced reporting and charts
-- [ ] Export functionality
-- [ ] Performance optimization
-- [ ] AWS deployment
+- [ ] Database-backed rate limiting with Upstash Redis
+- [ ] Transactional email notifications
+- [ ] Password reset or managed identity provider
+- [ ] Staff audit log and multiple roles
+- [ ] Playwright end-to-end tests
+- [ ] Automated accessibility scans and manual assistive-technology review
+- [ ] Structured application logging and uptime alerts
 
-## Phase 5: Production & Polish (Week 13)
-- [ ] 70% test coverage
-- [ ] CI/CD pipeline
-- [ ] Production deployment
-- [ ] Final presentation preparation
+## Later: institutional readiness
 
-## Success Criteria
-- Professional code quality and documentation
-- 70% minimum test coverage
-- Deployed to AWS with monitoring
-- Comprehensive README and ADRs
+- [ ] Stakeholder approval and campus ownership model
+- [ ] Legal, privacy, accessibility, and security review
+- [ ] Data-retention and deletion workflows
+- [ ] Attachment uploads with malware scanning
+- [ ] Integration with official CUNY service-management systems
+- [ ] Analytics based only on de-identified operational data
