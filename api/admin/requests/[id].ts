@@ -1,15 +1,15 @@
-import type { VercelRequest, VercelResponse } from "../../_lib/vercel";
+import type { VercelRequest, VercelResponse } from "../../_lib/vercel.js";
 import { z } from "zod";
-import { isAdmin } from "../../_lib/auth";
-import { getDb } from "../../_lib/db";
+import { isAdmin } from "../../_lib/auth.js";
+import { getDb } from "../../_lib/db.js";
 import {
   errorMessage,
   methodNotAllowed,
   queryValue,
   requestOriginIsValid,
   sendJson,
-} from "../../_lib/http";
-import { updateRequestSchema } from "../../_lib/validation";
+} from "../../_lib/http.js";
+import { updateRequestSchema } from "../../_lib/validation.js";
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method !== "PATCH") return methodNotAllowed(res, ["PATCH"]);

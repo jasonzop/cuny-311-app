@@ -1,4 +1,4 @@
-import type { VercelRequest, VercelResponse } from "./vercel";
+import type { VercelRequest, VercelResponse } from "./vercel.js";
 
 export function noStore(res: VercelResponse) {
   res.setHeader("Cache-Control", "no-store, max-age=0");

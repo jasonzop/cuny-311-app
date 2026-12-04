@@ -1,10 +1,10 @@
-import type { VercelRequest, VercelResponse } from "../_lib/vercel";
-import { clearSessionCookie } from "../_lib/auth";
+import type { VercelRequest, VercelResponse } from "../_lib/vercel.js";
+import { clearSessionCookie } from "../_lib/auth.js";
 import {
   methodNotAllowed,
   requestOriginIsValid,
   sendJson,
-} from "../_lib/http";
+} from "../_lib/http.js";
 
 export default function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method !== "POST") return methodNotAllowed(res, ["POST"]);

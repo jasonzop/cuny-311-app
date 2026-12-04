@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createRequestSchema, trackingCodeSchema } from "./validation";
+import { createRequestSchema, trackingCodeSchema } from "./validation.js";
 
 const validRequest = {
   campus: "Hunter College",
