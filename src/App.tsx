@@ -196,7 +196,7 @@ function App() {
       );
 
     // STEP: Subcategories
-    case "selectSub":
+    case "selectSub": {
       if (!selectedCampus || !selectedMain) return null;
 
       const mainCategory = MAIN_CATEGORIES.find(
@@ -248,9 +248,10 @@ function App() {
           </main>
         </div>
       );
+    }
 
     // STEP: Form
-    case "fillForm":
+    case "fillForm": {
       if (!selectedCampus || !selectedMain || !selectedSub) return null;
 
       const mainForForm = MAIN_CATEGORIES.find(
@@ -369,6 +370,7 @@ function App() {
           </main>
         </div>
       );
+    }
 
     // STEP: History page
     case "history":
