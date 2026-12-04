@@ -1,5 +1,5 @@
 import { randomBytes } from "node:crypto";
-import type { VercelRequest, VercelResponse } from "@vercel/node";
+import type { VercelRequest, VercelResponse } from "../_lib/vercel";
 import { getDb } from "../_lib/db";
 import {
   errorMessage,

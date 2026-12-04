@@ -1,4 +1,4 @@
-import type { VercelRequest, VercelResponse } from "@vercel/node";
+import type { VercelRequest, VercelResponse } from "./vercel";
 import bcrypt from "bcryptjs";
 import { SignJWT, jwtVerify } from "jose";
 

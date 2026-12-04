@@ -1,4 +1,4 @@
-import type { VercelRequest, VercelResponse } from "@vercel/node";
+import type { VercelRequest, VercelResponse } from "../_lib/vercel";
 import { isAdmin } from "../_lib/auth";
 import { methodNotAllowed, sendJson } from "../_lib/http";
 
