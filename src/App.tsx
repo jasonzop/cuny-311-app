@@ -176,7 +176,7 @@ function App() {
                   key={cat.id}
                   onClick={() => handleSelectMain(cat.id)}
                   className={`group flex flex-col items-start rounded-2xl text-left text-white shadow-lg transition hover:-translate-y-1 hover:shadow-2xl ${cat.color} ${
-                    cat.compact ? "p-5" : "p-7"
+                    "compact" in cat && cat.compact ? "p-5" : "p-7"
                   }`}
                 >
                   <h3 className="text-xl font-semibold">{cat.title}</h3>

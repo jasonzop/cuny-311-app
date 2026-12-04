@@ -1,0 +1,7 @@
+import type { VercelRequest, VercelResponse } from "@vercel/node";
+import { methodNotAllowed, sendJson } from "./_lib/http";
+
+export default function handler(req: VercelRequest, res: VercelResponse) {
+  if (req.method !== "GET") return methodNotAllowed(res, ["GET"]);
+  return sendJson(res, 200, { status: "ok", service: "cuny-campus-requests" });
+}
