@@ -1,12 +1,4 @@
-// src/data.ts
-
-import type { Campus, MainCategoryId } from "./types";
-
-/* ================================
-   Campuses
-================================ */
-
-export const CAMPUSES: Campus[] = [
+export const CAMPUSES = [
   "Baruch College",
   "Borough of Manhattan Community College (BMCC)",
   "Bronx Community College",
@@ -33,61 +25,47 @@ export const CAMPUSES: Campus[] = [
   "Craig Newmark Graduate School of Journalism",
   "CUNY Graduate School of Public Health & Health Policy",
   "CUNY Graduate School of Nursing",
-];
+] as const;
 
-/* ================================
-   Main Categories
-================================ */
+export type Campus = (typeof CAMPUSES)[number];
 
-export const MAIN_CATEGORIES: {
-  id: MainCategoryId;
-  title: string;
-  description: string;
-  color: string;
-  compact?: boolean;
-}[] = [
+export const MAIN_CATEGORIES = [
   {
     id: "campusFacilities",
     title: "Campus & Facilities",
-    description:
-      "Leaks, heating/cooling, broken fixtures, pests, construction, grounds, restrooms.",
-    color: "bg-yellow-500",
+    description: "Leaks, heating, broken fixtures, pests, grounds, or restrooms.",
+    color: "bg-amber-600",
   },
   {
     id: "techAccess",
     title: "Technology & Access",
-    description:
-      "WiFi, portals, computer labs, classroom tech, accounts, ID card access.",
+    description: "Wi-Fi, portals, labs, classroom technology, accounts, or ID access.",
     color: "bg-blue-700",
   },
   {
     id: "safetyConduct",
     title: "Safety & Conduct",
-    description:
-      "Security, harassment, discrimination, noise, Title IX, threats or concerning behavior.",
+    description: "Security, harassment, discrimination, threats, or concerning behavior.",
     color: "bg-rose-700",
   },
   {
     id: "campusLife",
     title: "Campus Life & Services",
-    description:
-      "Housing, dining, student services, transportation, events, campus experience issues.",
+    description: "Housing, dining, student services, transportation, or campus experience.",
     color: "bg-emerald-700",
   },
   {
     id: "suggestions",
     title: "Suggestions & Concerns",
-    description: "Share ideas or non-urgent concerns to improve your campus.",
-    color: "bg-purple-700",
+    description: "Ideas and non-urgent concerns that could improve campus life.",
+    color: "bg-violet-700",
     compact: true,
   },
-];
+] as const;
 
-/* ================================
-   Subcategories
-================================ */
+export type MainCategoryId = (typeof MAIN_CATEGORIES)[number]["id"];
 
-export const SUBCATEGORIES: Record<MainCategoryId, string[]> = {
+export const SUBCATEGORIES: Record<MainCategoryId, readonly string[]> = {
   campusFacilities: [
     "Facilities / Maintenance",
     "Custodial / Cleaning",
