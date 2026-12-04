@@ -1,16 +1,16 @@
-import type { VercelRequest, VercelResponse } from "../_lib/vercel";
+import type { VercelRequest, VercelResponse } from "../_lib/vercel.js";
 import {
   createAdminSession,
   credentialsAreValid,
   setSessionCookie,
-} from "../_lib/auth";
+} from "../_lib/auth.js";
 import {
   errorMessage,
   methodNotAllowed,
   requestOriginIsValid,
   sendJson,
-} from "../_lib/http";
-import { adminLoginSchema } from "../_lib/validation";
+} from "../_lib/http.js";
+import { adminLoginSchema } from "../_lib/validation.js";
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method !== "POST") return methodNotAllowed(res, ["POST"]);

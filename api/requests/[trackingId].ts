@@ -1,12 +1,12 @@
-import type { VercelRequest, VercelResponse } from "../_lib/vercel";
-import { getDb } from "../_lib/db";
+import type { VercelRequest, VercelResponse } from "../_lib/vercel.js";
+import { getDb } from "../_lib/db.js";
 import {
   errorMessage,
   methodNotAllowed,
   queryValue,
   sendJson,
-} from "../_lib/http";
-import { trackingCodeSchema } from "../_lib/validation";
+} from "../_lib/http.js";
+import { trackingCodeSchema } from "../_lib/validation.js";
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method !== "GET") return methodNotAllowed(res, ["GET"]);

@@ -1,13 +1,13 @@
 import { randomBytes } from "node:crypto";
-import type { VercelRequest, VercelResponse } from "../_lib/vercel";
-import { getDb } from "../_lib/db";
+import type { VercelRequest, VercelResponse } from "../_lib/vercel.js";
+import { getDb } from "../_lib/db.js";
 import {
   errorMessage,
   methodNotAllowed,
   requestOriginIsValid,
   sendJson,
-} from "../_lib/http";
-import { createRequestSchema } from "../_lib/validation";
+} from "../_lib/http.js";
+import { createRequestSchema } from "../_lib/validation.js";
 
 function trackingCode() {
   return `C311-${randomBytes(8).toString("hex").toUpperCase()}`;

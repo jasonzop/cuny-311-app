@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { CAMPUSES, MAIN_CATEGORIES, SUBCATEGORIES } from "../../shared/catalog";
+import { CAMPUSES, MAIN_CATEGORIES, SUBCATEGORIES } from "../../shared/catalog.js";
 
 const mainCategoryIds = MAIN_CATEGORIES.map((category) => category.id) as [
   (typeof MAIN_CATEGORIES)[number]["id"],
